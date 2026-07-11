@@ -57,6 +57,7 @@ dkms.conf
 # Build directories
 build/
 bin/
+coverage/
 
 # Development tools & OS
 .DS_Store
