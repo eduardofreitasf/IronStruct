@@ -1,8 +1,8 @@
 #ifndef CDS_UTILS_H
 #define CDS_UTILS_H
 
-#include <stddef.h>
 #include "ironstruct/common_defs.h"
+#include <stddef.h>
 
 // Safe malloc wrapper that can centralize error logging or telemetry
 void *ironstruct_internal_malloc(size_t size);

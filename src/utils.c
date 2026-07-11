@@ -21,7 +21,7 @@ size_t ironstruct_internal_next_pow2(size_t n)
     n |= n >> 4;
     n |= n >> 8;
     n |= n >> 16;
-#if UINTPTR_MAX == 0xffffffffffffffffUL // If 64-bit
+#if UINTPTR_MAX == 0xffffffffffffffffUL  // If 64-bit
     n |= n >> 32;
 #endif
     return n + 1;

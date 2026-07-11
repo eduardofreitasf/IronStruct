@@ -1,7 +1,7 @@
-#include <stdio.h>
-#include "ironstruct/common_defs.h"
 #include "internal_defs.h"
+#include "ironstruct/common_defs.h"
 #include "utils.h"
+#include <stdio.h>
 
 int main(void)
 {
