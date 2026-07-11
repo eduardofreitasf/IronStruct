@@ -53,3 +53,16 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# Build directories
+build/
+bin/
+
+# Development tools & OS
+.DS_Store
+.vscode/
+.idea/
+valgrind-out*
+doxygen_html/
+docs/html
+docs/latex
