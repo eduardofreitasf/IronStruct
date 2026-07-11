@@ -1,0 +1,65 @@
+# IronStruct — clang-format configuration
+# Mirrors the project's coding conventions (C11, K&R for functions, 4-space indent)
+---
+Language: C
+
+BasedOnStyle: LLVM
+
+# Indentation
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ContinuationIndentWidth: 4
+
+# Braces: opening brace on a new line for functions/records (Allman-like),
+# but keep same-line braces for control flow (K&R style).
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterCaseLabel: false
+  AfterControlStatement: Never   # if/for/while keep brace on same line
+  AfterEnum: false
+  AfterFunction: true            # function definitions get the brace on the next line
+  AfterStruct: false
+  AfterUnion: false
+  BeforeElse: false
+  BeforeWhile: false
+  IndentBraces: false
+  SplitEmptyFunction: false
+  SplitEmptyRecord: false
+
+# Pointer alignment: `void *ptr`, not `void* ptr`
+PointerAlignment: Right
+DerivePointerAlignment: false
+
+# Column limit
+ColumnLimit: 100
+
+# Spacing
+SpaceBeforeParens: ControlStatements   # space before `(` in if/for/while, not in function calls
+SpaceAfterCStyleCast: false
+SpacesInParentheses: false
+SpacesInSquareBrackets: false
+SpaceInEmptyParentheses: false
+SpaceBeforeSquareBrackets: false
+
+# Includes
+SortIncludes: CaseSensitive
+IncludeBlocks: Preserve
+
+# Short constructs — do not collapse onto a single line
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+
+# Line breaks
+AlwaysBreakAfterReturnType: None
+BreakBeforeTernaryOperators: true
+BinPackParameters: false
+AlignAfterOpenBracket: Align
+
+# Trailing commas / comments
+SpacesBeforeTrailingComments: 2
+AlignTrailingComments:
+  Kind: Always
+  OverEmptyLines: 0
