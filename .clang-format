@@ -1,7 +1,7 @@
 # IronStruct — clang-format configuration
 # Mirrors the project's coding conventions (C11, K&R for functions, 4-space indent)
 ---
-Language: C
+Language: Cpp
 
 BasedOnStyle: LLVM
 
