@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang-format valgrind doxygen graphviz lcov
+
+      - name: Check formatting
+        run: make format-check
+
+      - name: Build (debug + ASan/UBSan)
+        run: make debug
+
+      - name: Run test suites
+        run: make test
+
+      - name: Run Valgrind memcheck
+        run: make memcheck
+
+      - name: Generate coverage report
+        run: make coverage
+
+      - name: Build documentation
+        run: make docs
