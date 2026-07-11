@@ -1,0 +1,32 @@
+name: C/C++ CI Build and Test
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential valgrind doxygen
+
+      - name: Verify Code Compiles (Strict Flags)
+        run: make debug
+
+      - name: Run Unit Tests (with ASan/UBSan if configured in your Makefile)
+        run: make test
+
+      - name: Check for Memory Leaks
+        run: make memcheck
+
+      - name: Validate Documentation Build
+        run: make docs
