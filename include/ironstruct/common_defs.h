@@ -17,4 +17,23 @@ typedef enum {
     IRONSTRUCT_DUPLICATE = -4      /**< Attempted to insert a duplicate item. */
 } ironstruct_status_t;
 
+/**
+ * @brief Function pointer signature for freeing a user-provided element.
+ */
+typedef void (*ironstruct_element_destroy_fn)(void *element);
+
+/**
+ * @brief Function pointer signature for copying a user-provided element.
+ *
+ * @param element The element to copy.
+ * @param out_copy Pointer to receive the copied element.
+ * @return IRONSTRUCT_SUCCESS on success, or an error code.
+ */
+typedef ironstruct_status_t (*ironstruct_element_copy_fn)(const void *element, void **out_copy);
+
+/**
+ * @brief Function pointer signature for printing or displaying a user-provided element.
+ */
+typedef void (*ironstruct_element_show_fn)(const void *element);
+
 #endif
