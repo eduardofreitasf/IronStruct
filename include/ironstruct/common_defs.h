@@ -6,6 +6,8 @@
 #ifndef IRONSTRUCT_COMMON_DEFS_H
 #define IRONSTRUCT_COMMON_DEFS_H
 
+#include <stdbool.h>
+
 /**
  * @brief Standard return codes for all library operations.
  */
@@ -35,5 +37,12 @@ typedef ironstruct_status_t (*ironstruct_element_copy_fn)(const void *element, v
  * @brief Function pointer signature for printing or displaying a user-provided element.
  */
 typedef void (*ironstruct_element_show_fn)(const void *element);
+
+/**
+ * @brief Predicate callback function used for filtering/partitioning elements.
+ * @param element The element to check.
+ * @return true if the element satisfies the condition, false otherwise.
+ */
+typedef bool (*ironstruct_element_predicate_fn)(const void *element);
 
 #endif
