@@ -5,7 +5,6 @@
 #include <string.h>
 
 static int g_destroy_calls = 0;
-static int g_show_calls = 0;
 
 static void test_destroy_callback(void *element)
 {
@@ -26,12 +25,6 @@ static ironstruct_status_t test_copy_callback(const void *element, void **out_co
     strcpy(dst, src);
     *out_copy = dst;
     return IRONSTRUCT_SUCCESS;
-}
-
-static void test_show_callback(const void *element)
-{
-    (void)element;
-    g_show_calls++;
 }
 
 static char *duplicate_string(const char *src)
